@@ -150,16 +150,27 @@ html[lang="es"] [data-lang="en"] { display: none !important; }
 time { font-size: 0.8rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* ---------- Project card ---------- */
+.project-scroll {
+  display: flex; gap: 18px; overflow-x: auto; padding-bottom: 20px;
+  scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--muted) transparent;
+}
+.project-scroll::-webkit-scrollbar { height: 8px; }
+.project-scroll::-webkit-scrollbar-track { background: var(--border); border-radius: 999px; }
+.project-scroll::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 999px; }
+.project-scroll::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
 .project-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 28px; transition: border-color var(--ease), transform var(--ease);
+  padding: 20px; transition: border-color var(--ease), transform var(--ease);
+  flex: 0 0 280px; scroll-snap-align: start; display: flex; flex-direction: column;
 }
 .project-card:hover { border-color: var(--muted); transform: translateY(-2px); }
-.project-meta { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
-.project-card h4 { font-size: 1.2rem; font-weight: 600; margin: 6px 0 10px; line-height: 1.35; }
-.project-card p { font-size: 0.95rem; opacity: 0.88; }
-.project-card .tags { margin-top: 16px; }
-.project-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.project-meta { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
+.project-card h4 { font-size: 1.02rem; font-weight: 600; margin: 6px 0 8px; line-height: 1.3; }
+.project-card p { font-size: 0.85rem; opacity: 0.88; }
+.project-card .tags { margin-top: 12px; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 18px; }
+.project-actions .btn { padding: 8px 14px; font-size: 0.85rem; }
 
 /* ---------- Timeline ---------- */
 .timeline { display: flex; flex-direction: column; gap: 44px; }
@@ -235,5 +246,5 @@ time { font-size: 0.8rem; color: var(--muted); white-space: nowrap; font-variant
   .section { grid-template-columns: 1fr; gap: 24px; padding-top: 56px; padding-bottom: 56px; }
   .section-title { position: static; }
   .job-header { flex-direction: column; gap: 4px; }
-  .project-card { padding: 22px; }
+  .project-card { flex-basis: 78vw; }
 }
